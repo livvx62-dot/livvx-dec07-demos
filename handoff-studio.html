@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HANDOFF STUDIO | 架空の実装サービス</title><meta name="description" content="FigmaからHTMLへ引き継ぐ前に、ボタンの状態、スマホでの並び、納品範囲の3点を見直すためのデモです。">
+<style>:root{--bg:#fff1f3;--ink:#30213c;--accent:#5a2471;--wash:#ffcde0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Hiragino Sans","Yu Gothic",sans-serif}
+a{color:inherit;text-underline-offset:.25em}
+button,a{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+header,main,footer{width:min(100% - 8vw,74rem);margin-inline:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.35rem;border-bottom:1px solid currentColor}
+header a:last-child{font-size:.88rem}
+.brand{font-weight:900;letter-spacing:.06em;text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,5vw,5rem);min-height:34rem;padding-block:clamp(2rem,8vw,6rem)}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(2rem,5.6vw,4.5rem);line-height:1.11;letter-spacing:-.065em;text-wrap:balance}
+h2{font-size:clamp(1.45rem,3vw,2.35rem);line-height:1.27;margin-bottom:1.2rem}
+h3{font-size:1.15rem;line-height:1.42;margin-bottom:.4rem}
+.label{font-size:.86rem;font-weight:800;letter-spacing:.08em;color:var(--accent);margin-bottom:1rem}
+.lead{max-width:34em;margin-block:1.35rem}
+.cta,button{display:inline-flex;min-height:2.75rem;align-items:center;justify-content:center;font:inherit;font-weight:700;border:1px solid var(--accent);border-radius:.35rem;background:var(--accent);color:white;padding:.5rem 1rem;text-decoration:none;cursor:pointer}
+button[aria-pressed=false]{color:var(--accent);background:var(--bg)}
+.bar{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1rem}
+.details{padding-block:2rem 3.5rem;scroll-margin-top:1rem;border-top:1px solid currentColor}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
+.cards article{padding:1.2rem;border:1px solid currentColor;background:var(--wash);min-width:0}
+.cards .label{margin-bottom:.45rem}
+footer{padding-block:1.3rem 2rem;border-top:1px solid currentColor;font-size:.9rem}
+.origin{padding-top:.6rem}
+.mado .hero{grid-template-columns:.85fr 1.15fr}
+.mado h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700;letter-spacing:-.04em}
+.coffee{position:relative;width:100%;min-width:0;aspect-ratio:1.27;isolation:isolate;overflow:hidden;border-radius:46% 46% .8rem .8rem;background:repeating-linear-gradient(107deg,#aeb895 0 3.4%,#c0caa7 3.5% 7.4%);box-shadow:inset 0 0 0 1px #263a2a}
+.ring,.cup,.bean{position:absolute;display:block}
+.ring{width:68%;height:70%;top:15%;left:14%;border-radius:50%;background:#eadab6;box-shadow:7px 12px 0 #35423172,inset 0 0 0 13px #fff2cf}
+.cup{height:49%;width:49%;top:25%;left:23%;border-radius:50%;transform:rotate(-25deg);background:radial-gradient(ellipse at 58% 38%,#fce5ab 0 4%,transparent 5%),radial-gradient(ellipse at 48% 52%,#db9b5b 0 12%,#8f542c 13% 42%,#552c20 58%,#f3c481 59% 64%,#f7f0e0 65%);box-shadow:5px 7px 0 #533b24b0}
+.cup:after{content:"";position:absolute;height:33%;width:23%;right:-17%;top:39%;border:10px solid #f7f0e0;border-left:0;border-radius:0 55% 55% 0}
+.bean{background:#543325;width:8%;height:4%;border-radius:55%;transform:rotate(22deg);bottom:15%;right:12%;box-shadow:inset 0 -2px #b2734a}
+.bean.two{bottom:10%;right:18%;transform:rotate(-30deg)}
+.handoff .hero{background:radial-gradient(ellipse at 70% 45%,#ffd6e4 0,transparent 62%)}
+.handoff .mock{border:2px solid var(--ink);border-radius:1.35rem;transform:rotate(-3deg);background:#fffdf9;padding:1rem;box-shadow:.6rem .6rem 0 #bd6eb0}
+.window{display:flex;gap:.35rem;padding:.4rem .3rem .8rem;border-bottom:1px solid var(--ink)}
+.window i{width:.7rem;height:.7rem;border-radius:50%;background:#9b438e}
+.pieces{display:grid;grid-template-columns:2fr 1fr;gap:.65rem;min-height:12rem;padding-block:.8rem}
+.pieces span{display:block;background:#f4bdd6;border:1px dashed #78286e;border-radius:.55rem}
+.pieces span:first-child{grid-row:span 2;background:#dec8f4}
+.mock button[aria-pressed=true]{background:#522463}
+.breakpoint .hero{grid-template-columns:.75fr 1.25fr}
+.lab{display:grid;justify-items:start;border:2px solid var(--ink);padding:clamp(.85rem,2.8vw,1.9rem);background:white;border-radius:.7rem}
+#viewport-model{--model-width:40%;width:var(--model-width);min-width:min(100%,8rem);max-width:100%;margin-block:0 1.2rem;min-height:11rem;overflow:hidden;border:1px solid var(--accent);border-radius:.35rem;padding:.65rem;background:var(--wash)}
+.model-banner{white-space:nowrap;display:flex;gap:.5rem;align-items:center}
+.model-banner span{min-width:2.75rem;height:.8rem;border-radius:.25rem;background:#445bc1}
+#viewport-model.fixed .model-banner{white-space:normal;flex-wrap:wrap;overflow-wrap:anywhere}
+.model-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem;margin-top:1rem}
+.model-row i{height:2.6rem;background:#90a3e3;border-radius:.2rem}
+.ledger .intro{padding-left:1rem;border-left:5px solid var(--accent)}
+.spread{padding:1.2rem;background:white;border:1px solid var(--ink);box-shadow:.5rem .5rem 0 var(--wash)}
+.spread table{width:100%;border-collapse:collapse;margin-bottom:1rem;text-align:left}
+.spread th,.spread td{padding:.35rem .6rem;border:1px solid var(--ink)}
+.spread thead{background:var(--wash)}
+.spread output{display:block;margin-top:.55rem}
+.margin .hero{grid-template-columns:.8fr 1.2fr}
+.canvasbox{padding:1rem;border:1px solid var(--ink);border-radius:1rem;background:var(--wash)}
+canvas{width:100%;height:clamp(11rem,36vw,20rem);display:block;background:#fff8fd;border:1px solid var(--ink);border-radius:.65rem;margin-bottom:1rem}
+@media(max-width:680px){header a:last-child{max-width:50%;text-align:right}.hero,.mado .hero,.breakpoint .hero,.margin .hero{grid-template-columns:1fr;min-height:0;gap:1.2rem}.coffee{min-height:0;max-height:20rem;width:min(100%,29rem)}.handoff .mock{transform:none}.cards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body class="handoff">
+<header><a class="brand" href="#top">HANDOFF STUDIO</a><a href="#details">引き継ぎの3チェック</a></header>
+<main id="top"><section class="hero stage-in-hero" aria-labelledby="title"><div class="intro"><p class="label">架空の実装サービス</p><h1 id="title">デザインからHTMLへ、渡す前に確かめる</h1><p class="lead">FigmaからHTMLへ引き継ぐ前に、ボタンの状態、スマホでの並び、納品範囲の3点を見直すためのデモです。</p><a class="cta" href="#details">チェックを切り替える</a></div><div class="mock" aria-label="ボタン状態・スマホ並び・納品範囲のチェックを、ONとOFFで切り替える状態表示のモック"><div class="window"><i></i><i></i><i></i></div><div class="pieces"><span></span><span></span><span></span></div><button id="state" aria-pressed="false" data-next="ON" data-prev="OFF">OFF</button></div></section>
+<section id="details" class="details"><h2>引き継ぎの3チェック</h2><div class="cards"><article id="item-0"><p class="label">ボタン状態</p><h3>押す前と押した後</h3><p>通常・ホバー・押下・無効など、デザインにある状態をひとつずつ確かめます。</p></article><article id="item-1"><p class="label">スマホ並び</p><h3>狭い画面での順番</h3><p>横並びの要素が縦に積まれたとき、どの順で読まれるかを確かめます。</p></article><article id="item-2"><p class="label">納品範囲</p><h3>どこまでを渡すか</h3><p>ページ数や共通部品、画像の書き出しなど、渡すものの範囲をそろえます。</p></article></div></section></main>
+<footer><strong>HANDOFF STUDIO</strong><p>HANDOFF STUDIOは架空のブランドです。LIVVXによる自主制作デモで、チェックの状態や進み具合は表示例です。実在の支援実績はありません。</p></footer><script>const select = (group, update) => {
+  const root = document.querySelector(group)
+  if (!root) return
+  for (const button of root.querySelectorAll("button")) {
+    button.addEventListener("click", () => {
+      for (const other of root.querySelectorAll("button")) other.setAttribute("aria-pressed", String(other === button))
+      update(button)
+    })
+  }
+}
+const cafe = document.querySelector("#cafe-tabs")
+if (cafe) {
+  const show = button => {
+    for (const entry of document.querySelectorAll(".cards article")) entry.hidden = entry.id !== button.dataset.panel
+  }
+  select("#cafe-tabs", show)
+  show(cafe.querySelector("button"))
+}
+const toggle = (button, update) => {
+  if (!button) return
+  button.addEventListener("click", () => {
+    const next = button.getAttribute("aria-pressed") !== "true"
+    button.setAttribute("aria-pressed", String(next))
+    update(next)
+  })
+}
+const state = document.querySelector("#state")
+toggle(state, next => { state.textContent = next ? state.dataset.next : state.dataset.prev })
+const model = document.querySelector("#viewport-model")
+select("#sizes", button => model.style.setProperty("--model-width", {375:"40%",768:"68%",1440:"100%"}[button.dataset.width]))
+toggle(document.querySelector("#correct"), next => model.classList.toggle("fixed", next))
+document.querySelector("#aggregate")?.addEventListener("click", () => {
+  const totals = new Map()
+  for (const row of document.querySelectorAll("#data tr")) {
+    const [area, count] = [...row.cells].map(cell => cell.textContent.trim())
+    totals.set(area, (totals.get(area) || 0) + Number(count))
+  }
+  document.querySelector("#totals").textContent = [...totals].map(([area,count]) => area + " " + count).join("　")
+})
+const canvas = document.querySelector("#field")
+if (canvas) {
+  const ctx = canvas.getContext("2d")
+  const motion = matchMedia("(prefers-reduced-motion: reduce)")
+  const pause = document.querySelector("#pause")
+  let frozen = motion.matches
+  let gap = 18
+  let raf = 0
+  let w, h
+  function draw(timestamp) {
+    ctx.clearRect(0,0,w,h)
+    const size = 19
+    const pitch = size + gap
+    for (let y=pitch/2; y<h; y+=pitch) {
+      for (let x=pitch/2; x<w; x+=pitch) {
+        const shift = frozen ? 0 : 3*Math.sin(timestamp/900 + (x+y)/38)
+        ctx.fillStyle = Math.round((x+y)/pitch)%2===0 ? "#8b3ba1" : "#ad553e"
+        ctx.beginPath()
+        ctx.ellipse(x,y+shift,size/2,size/2,0,0,Math.PI*2)
+        ctx.fill()
+      }
+    }
+    raf = frozen ? 0 : requestAnimationFrame(draw)
+  }
+  function restart() {
+    cancelAnimationFrame(raf)
+    draw(performance.now())
+  }
+  function resize() {
+    const rect=canvas.getBoundingClientRect()
+    const scale=window.devicePixelRatio || 1
+    w=rect.width
+    h=rect.height
+    canvas.width=Math.round(w*scale)
+    canvas.height=Math.round(h*scale)
+    ctx.setTransform(scale,0,0,scale,0,0)
+    restart()
+  }
+  function setFrozen(next) {
+    frozen=next
+    pause.setAttribute("aria-pressed",String(next))
+    restart()
+  }
+  select("#spaces", button => { gap=Number(button.dataset.gap); restart() })
+  toggle(pause,setFrozen)
+  motion.addEventListener("change",event=>setFrozen(event.matches))
+  new ResizeObserver(resize).observe(canvas)
+  pause.setAttribute("aria-pressed",String(frozen))
+}
+</script></body></html>
