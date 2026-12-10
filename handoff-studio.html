@@ -68,7 +68,7 @@ canvas{width:100%;height:clamp(11rem,36vw,20rem);display:block;background:#fff8f
 <header><a class="brand" href="#top">HANDOFF STUDIO</a><a href="#details">引き継ぎの3チェック</a></header>
 <main id="top"><section class="hero stage-in-hero" aria-labelledby="title"><div class="intro"><p class="label">架空の実装サービス</p><h1 id="title">デザインからHTMLへ、渡す前に確かめる</h1><p class="lead">FigmaからHTMLへ引き継ぐ前に、ボタンの状態、スマホでの並び、納品範囲の3点を見直すためのデモです。</p><a class="cta" href="#details">チェックを切り替える</a></div><div class="mock" aria-label="ボタン状態・スマホ並び・納品範囲のチェックを、ONとOFFで切り替える状態表示のモック"><div class="window"><i></i><i></i><i></i></div><div class="pieces"><span></span><span></span><span></span></div><button id="state" aria-pressed="false" data-next="ON" data-prev="OFF">OFF</button></div></section>
 <section id="details" class="details"><h2>引き継ぎの3チェック</h2><div class="cards"><article id="item-0"><p class="label">ボタン状態</p><h3>押す前と押した後</h3><p>通常・ホバー・押下・無効など、デザインにある状態をひとつずつ確かめます。</p></article><article id="item-1"><p class="label">スマホ並び</p><h3>狭い画面での順番</h3><p>横並びの要素が縦に積まれたとき、どの順で読まれるかを確かめます。</p></article><article id="item-2"><p class="label">納品範囲</p><h3>どこまでを渡すか</h3><p>ページ数や共通部品、画像の書き出しなど、渡すものの範囲をそろえます。</p></article></div></section></main>
-<footer><strong>HANDOFF STUDIO</strong><p>HANDOFF STUDIOは架空のブランドです。LIVVXによる自主制作デモで、チェックの状態や進み具合は表示例です。実在の支援実績はありません。</p></footer><script>const select = (group, update) => {
+<footer><strong>HANDOFF STUDIO</strong><p>HANDOFF STUDIOは架空のブランドです。LIVVXによる自主制作デモで、チェックの状態や進み具合は表示例です。実在の支援実績はありません。</p><p class="origin"><a href="https://coconala.com/services/3130552">FigmaからのHTML化の相談はこちらです。</a></p></footer><script>const select = (group, update) => {
   const root = document.querySelector(group)
   if (!root) return
   for (const button of root.querySelectorAll("button")) {
