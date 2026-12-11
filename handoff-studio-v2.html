@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <meta name="description" content="PCとスマホでの並びや、詳細ボタンの開閉と状態を、この画面で確かめられます。">
+  <title>HANDOFF STUDIO — Figma / HTML</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f3f0e8;
+      --ink: #24211e;
+      --muted: #5f5650;
+      --rule: #b9b1a3;
+      --accent: #963a20;
+      --dark: #24211d;
+      --serif: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      --sans: "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", sans-serif;
+      --mono: ui-monospace, "Menlo", monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.7 var(--sans); }
+    h1, h2, h3, p, figure, dl, dd { margin: 0; }
+    a { color: inherit; }
+    img { display: block; max-inline-size: 100%; }
+    button, summary { font: inherit; }
+    button:not(:disabled), summary { cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #a64025; outline-offset: 5px; }
+    .wrap { max-inline-size: 1360px; margin-inline: auto; padding-inline: clamp(18px, 5.4vw, 82px); }
+    .masthead { border-bottom: 1px solid var(--rule); }
+    .masthead .wrap, .masthead nav { display: flex; align-items: center; gap: 22px; }
+    .masthead .wrap { justify-content: space-between; min-block-size: 60px; }
+    .masthead nav a { display: inline-flex; align-items: center; min-block-size: 44px; font-size: .83rem; text-underline-offset: 4px; }
+    .brand { display: inline-flex; align-items: center; min-block-size: 44px; font: 750 clamp(.86rem, 2.1vw, 1.12rem)/1 var(--mono); text-decoration: none; }
+    .brand .slash { padding-inline: .32em; color: var(--accent); }
+    .intro { padding-block: clamp(26px, 3vw, 44px) clamp(22px, 2.7vw, 36px); }
+    .intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 24rem); align-items: end; gap: 28px; }
+    .discipline { color: var(--accent); font: 700 .76rem/1.5 var(--mono); letter-spacing: .12em; margin-bottom: 13px; }
+    h1 { font: 700 clamp(2.05rem, 4.85vw, 4.25rem)/1.2 var(--serif); letter-spacing: -.055em; }
+    h1 span { display: block; white-space: nowrap; }
+    .intro-copy { max-inline-size: 29em; color: var(--muted); padding-bottom: 6px; }
+    .demo { padding-bottom: clamp(48px, 7vw, 97px); scroll-margin-top: 20px; }
+    .demo h2 { font-size: clamp(1.15rem, 2.1vw, 1.6rem); line-height: 1.35; }
+    .demo-heading { display: flex; gap: 10px 24px; flex-wrap: wrap; align-items: baseline; justify-content: space-between; border-top: 1px solid var(--rule); padding-block: 15px 13px; }
+    .demo-heading p { font-size: .82rem; color: var(--muted); }
+    .workbench { background: var(--dark); border: 1px solid var(--dark); color: var(--paper); }
+    .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 22px; padding: 9px 14px; border-bottom: 1px solid #686052; }
+    [hidden] { display: none !important; }
+    .controls, .modes, .state { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+    .controls { gap: 8px 17px; }
+    .modes { border: 1px solid #756b5e; padding: 2px; }
+    .toolbar button { min-block-size: 42px; min-inline-size: 56px; padding: .2rem .62rem; border: 1px solid transparent; background: transparent; color: inherit; font-size: .8rem; font-weight: 650; }
+    .toolbar button[aria-pressed="true"] { color: var(--dark); background: #f0e9dc; }
+    .toolbar .state button { border-color: #756b5e; min-inline-size: 5.05rem; }
+    .toolbar button:focus-visible { outline-color: #ffb68d; outline-offset: 1px; }
+    .state-label { font-size: .74rem; color: #e3d6c6; padding-inline: .22rem; }
+    .width { color: #f1d4ba; font: .75rem/1.4 var(--mono); white-space: nowrap; }
+    .width::before { content: '幅 '; }
+    .stage { background: #302b25; padding: clamp(10px, 2vw, 28px); }
+    .specimen { color: #28221d; background: #faf5ed; margin-inline: auto; inline-size: 100%; max-inline-size: 1040px; container-type: inline-size; }
+    .specimen[data-mode="compact"] { max-inline-size: 390px; }
+    .specimen-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: clamp(9px, 1.6cqw, 16px) clamp(11px, 2.8cqw, 32px); }
+    .specimen-name { font: 700 .97rem/1 var(--mono); letter-spacing: .13em; }
+    .specimen-top span:last-child { font-size: .72rem; color: #5f534b; }
+    .specimen-body { display: grid; grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr); border-top: 1px solid #c9bdb0; }
+    .specimen-caption { min-inline-size: 0; padding: clamp(13px, 4.5cqw, 53px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .specimen-caption h3 { font: 400 clamp(1.4rem, 5.8cqw, 3.75rem)/1.07 var(--serif); letter-spacing: -.045em; }
+    .specimen-caption > p { font-size: clamp(.73rem, 1.65cqw, .97rem); margin-top: .65rem; color: #594c45; }
+    .specimen-photo { min-inline-size: 0; }
+    .specimen-photo img { inline-size: 100%; block-size: clamp(230px, 25vw, 365px); object-fit: cover; object-position: 63% 58%; }
+    .specimen[data-mode="compact"] .specimen-body { grid-template-columns: minmax(0,1fr); }
+    .specimen[data-mode="compact"] .specimen-photo img { block-size: auto; aspect-ratio: 2; object-position: 64% 69%; }
+    @container (max-width: 440px) {
+      .specimen-caption { padding: 13px 15px 16px; }
+      .specimen-top { min-block-size: 34px; }
+      .specimen-photo img { block-size: 100%; min-block-size: 0; }
+    }
+    .specimen-action { display: inline-flex; align-items: center; gap: .62em; min-block-size: 44px; padding: .45rem .75rem; margin-top: 1rem; background: #85341f; color: #fff; border: 1px solid #85341f; font-size: .78rem; font-weight: 700; }
+    .specimen-action:hover:not(:disabled) { background: #612515; }
+    .specimen-action[aria-expanded="true"] .mark { transform: rotate(45deg); }
+    .specimen-action:disabled { color: #695e54; background: #e9dfd3; border-color: #8f8275; }
+    .specimen-message { padding-block: .5rem .2rem; color: #594c45; font-size: .79rem; }
+    .detail { border-top: 1px solid var(--rule); min-inline-size: 0; scroll-margin-top: 18px; display: grid; grid-template-columns: minmax(190px,.75fr) minmax(0,1.25fr); gap: clamp(18px, 4vw, 58px); padding-block: 25px clamp(54px, 7vw, 102px); }
+    .detail h2, .contact h2 { font: 700 clamp(1.55rem, 3.6vw, 2.9rem)/1.25 var(--serif); letter-spacing: -.04em; text-wrap: balance; }
+    .check { display: grid; grid-template-columns: minmax(6.5rem, .39fr) minmax(0,1fr); gap: 10px 24px; padding-block: 14px; border-bottom: 1px solid var(--rule); }
+    .check:first-child { padding-top: 1px; }
+    .check dt { font-weight: 750; }
+    .check dd { color: var(--muted); }
+    .check small { display: block; margin-top: 4px; color: var(--accent); font-size: .78rem; font-weight: 650; }
+    .check small span { white-space: nowrap; }
+    .contact { background: #963a20; color: #fff5eb; }
+    .contact .wrap { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 18px 28px; padding-block: clamp(30px, 5.5vw, 68px); }
+    .contact p { margin-top: .85rem; max-inline-size: 37em; }
+    .contact a { display: flex; align-items: center; gap: 1rem; min-block-size: 50px; padding: .7rem 1.05rem; background: #fff5eb; color: #762f1c; text-decoration: none; font-weight: 750; }
+    .contact a:focus-visible { outline-color: #fff5eb; }
+    .contact a:hover { background: #ffe2ca; }
+    footer .wrap { padding-block: 24px 34px; color: var(--muted); font-size: .81rem; }
+    @media (max-width: 740px) {
+      .intro-grid, .detail, .contact .wrap { grid-template-columns: 1fr; }
+      .intro-grid { gap: 10px; }
+      .intro-copy { padding: 0; font-size: .91rem; max-inline-size: 41em; }
+      .masthead .wrap { min-block-size: 54px; }
+      .masthead .wrap, .masthead nav { gap: 12px; }
+      .masthead nav a { font-size: .73rem; }
+      .masthead nav a:first-child { display: none; }
+      .demo-heading { gap: 3px 15px; }
+      .toolbar { padding-inline: 8px; gap: 5px 8px; }
+      .controls { gap: 8px; }
+      .toolbar button { min-inline-size: 48px; padding-inline: .5rem; }
+      .toolbar .state button { min-inline-size: 3.75rem; }
+      .contact a { justify-self: start; }
+    }
+    @media (max-width: 480px) {
+      .check { grid-template-columns: 1fr; gap: 4px; }
+    }
+    @media (max-width: 365px) {
+      h1 { font-size: 1.8rem; }
+      .toolbar { gap: 5px 4px; }
+      .toolbar button { min-inline-size: 44px; padding-inline: .38rem; }
+      .toolbar .state button { min-inline-size: 3.2rem; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      button, .contact a { transition: background-color .16s ease, color .16s ease; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="HANDOFF STUDIO">HANDOFF<span class="slash" aria-hidden="true">/</span>STUDIO</a>
+      <nav aria-label="ページ内ナビゲーション">
+        <a href="#details">実装メモ</a>
+        <a href="https://coconala.com/services/3130552">ココナラで相談 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="discipline">FIGMA → HTML &amp; CSS</p>
+        <div class="intro-grid">
+          <h1 id="page-title"><span>Figmaのデザインを</span><span>HTMLとCSSで形に</span></h1>
+          <p class="intro-copy">PCとスマホでの並びや、詳細ボタンの開閉と状態を、この画面で確かめられます。</p>
+        </div>
+      </section>
+
+      <section class="demo" aria-labelledby="demo-title">
+        <div class="demo-heading">
+          <h2 id="demo-title">実装プレビュー</h2>
+          <p id="demo-hint" hidden>表示幅とボタンの状態を切り替えられます</p>
+        </div>
+        <div class="workbench">
+          <div class="toolbar" id="controls" hidden>
+            <div class="controls" aria-describedby="demo-hint">
+              <div class="modes" role="group" aria-label="プレビューの表示方式">
+                <button type="button" data-view="wide" aria-controls="specimen" aria-pressed="true">PC</button>
+                <button type="button" data-view="compact" aria-controls="specimen" aria-pressed="false">スマホ</button>
+              </div>
+              <div class="state">
+                <span class="state-label">ボタン</span>
+                <button type="button" id="state" aria-pressed="false" aria-controls="specimen-action" aria-label="無効状態を表示">通常 ↔</button>
+              </div>
+            </div>
+            <output class="width" id="width" aria-label="プレビューの幅" aria-live="off"></output>
+          </div>
+
+          <div class="stage">
+            <article class="specimen" id="specimen" data-mode="wide" aria-label="KATA ページの実装見本">
+              <div class="specimen-top"><span class="specimen-name">KATA</span><span>紙の立体</span></div>
+              <div class="specimen-body">
+                <div class="specimen-caption">
+                  <h3>紙のかたち</h3>
+                  <p>白い紙とオレンジの厚紙の造形見本です</p>
+                  <button class="specimen-action" type="button" id="specimen-action" aria-expanded="false" aria-controls="specimen-message" hidden>詳細を見る <span class="mark" aria-hidden="true">＋</span></button>
+                  <p class="specimen-message" id="specimen-message">白い紙のアーチに横から光が当たり、やわらかな影が落ちています。</p>
+                </div>
+                <figure class="specimen-photo">
+                  <img src="handoff-kata.jpg" width="1160" height="773" alt="白い紙のアーチとオレンジの厚紙で作った立体のイメージ" decoding="async">
+                </figure>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail" id="details" aria-labelledby="details-title">
+        <h2 id="details-title">実装メモ</h2>
+        <dl>
+          <div class="check" id="item-0"><dt>表示幅</dt><dd>PCでは横並び、スマホでは同じ内容を縦に並べます。<small><span>PC 最大1040px</span> ／ <span>スマホ 最大390px</span></small></dd></div>
+          <div class="check" id="item-1"><dt>ボタン状態</dt><dd>開閉の動きと、通常・無効の見た目を比べられます。<small><span>Enterで開閉</span> ／ <span>無効のときは操作不可</span></small></dd></div>
+          <div class="check" id="item-2"><dt>納品範囲</dt><dd>相談の例：HTML/CSSと画像。CMSへの組み込みは要相談。</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <section class="contact" id="consultation" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div>
+          <h2 id="contact-title">実装の相談はこちら</h2>
+          <p>デザインの共有範囲や、気になる幅・状態を添えてココナラでご相談ください。</p>
+        </div>
+        <a href="https://coconala.com/services/3130552">ココナラで相談する <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><p>架空ブランドの自主制作サンプルです。送信・予約の機能や納品実績はありません。</p></div></footer>
+
+  <script>
+    const specimen = document.querySelector("#specimen");
+    const hint = document.querySelector("#demo-hint");
+    const toolbar = document.querySelector("#controls");
+    const modes = [...toolbar.querySelectorAll("[data-view]")];
+    const state = document.querySelector("#state");
+    const action = document.querySelector("#specimen-action");
+    const message = document.querySelector("#specimen-message");
+    const width = document.querySelector("#width");
+    const narrowViewport = matchMedia("(max-width: 560px)");
+    let explicitView = false;
+
+    function setView(view) {
+      specimen.dataset.mode = view;
+      for (const button of modes) {
+        button.setAttribute("aria-pressed", String(button.dataset.view === view));
+      }
+    }
+
+    function setMessage(open) {
+      message.hidden = !open;
+      action.setAttribute("aria-expanded", String(open));
+      action.firstChild.textContent = open ? "詳細を閉じる " : "詳細を見る ";
+    }
+
+    for (const mode of modes) {
+      mode.addEventListener("click", () => {
+        explicitView = true;
+        setView(mode.dataset.view);
+      });
+    }
+
+    narrowViewport.addEventListener("change", (event) => {
+      if (!explicitView) setView(event.matches ? "compact" : "wide");
+    });
+
+    state.addEventListener("click", () => {
+      const disabled = !action.disabled;
+      action.disabled = disabled;
+      state.setAttribute("aria-pressed", String(disabled));
+      state.textContent = disabled ? "無効 ↔" : "通常 ↔";
+      if (disabled) setMessage(false);
+    });
+
+    action.addEventListener("click", () => setMessage(message.hidden));
+
+    setView(narrowViewport.matches ? "compact" : "wide");
+    setMessage(false);
+    action.hidden = false;
+    toolbar.hidden = false;
+    hint.hidden = false;
+
+    new ResizeObserver(([entry]) => {
+      width.value = Math.round(entry.contentRect.width) + " px";
+    }).observe(specimen);
+  </script>
+</body>
+</html>
